@@ -15,6 +15,12 @@ export interface TrafficEvent {
   dir: TrafficDirection;
   /** A wire message (for JSON-RPC: request / response / notification). */
   message: { method?: string; id?: string | number; params?: unknown; result?: unknown; error?: unknown };
+  /**
+   * True for a marker event standing in for traffic this tap structurally cannot
+   * observe — not a real wire message, render as a placeholder. Adapters set it;
+   * {@link instrumentTransport} never does.
+   */
+  synthetic?: boolean;
 }
 
 export function instrumentTransport<T extends TransportLike>(inner: T, onTraffic: (e: TrafficEvent) => void): T {
