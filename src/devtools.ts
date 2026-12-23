@@ -137,10 +137,16 @@ export interface WireSummary extends DevtoolsEventBase {
   id?: string | number;
   /** Numeric `error.code` when the peer sent one. */
   errorCode?: number;
+  /** Present for a {@link TrafficEvent.synthetic} marker: a placeholder, not a real wire message. */
+  synthetic?: true;
 }
 
 /** Reduce a {@link TrafficEvent} to a {@link WireSummary} (safe to ship to an inspector). */
-export function summarizeTraffic(e: { dir: "in" | "out"; message: { method?: string; id?: string | number; error?: unknown } }): WireSummary {
+export function summarizeTraffic(e: {
+  dir: "in" | "out";
+  message: { method?: string; id?: string | number; error?: unknown };
+  synthetic?: boolean;
+}): WireSummary {
   const m = e.message ?? {};
   const out: WireSummary = {
     type: "wire",
@@ -151,5 +157,6 @@ export function summarizeTraffic(e: { dir: "in" | "out"; message: { method?: str
   if (m.id !== undefined) out.id = m.id;
   const code = (m.error as { code?: unknown } | undefined)?.code;
   if (typeof code === "number") out.errorCode = code;
+  if (e.synthetic) out.synthetic = true;
   return out;
 }

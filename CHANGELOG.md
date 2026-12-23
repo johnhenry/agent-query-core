@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- `TrafficEvent` has an optional `synthetic?: boolean` marking a placeholder for
+  traffic a transport tap cannot observe. `summarizeTraffic` carries it into
+  `WireSummary` as `synthetic: true`. Additive; `DEVTOOLS_SCHEMA_VERSION` stays 1
+  (johnhenry/agent-query-core#4).
+- Dev dependencies only, nothing shipped changes: happy-dom 20 to 21 and a
+  `semver` lockfile update, clearing the `npm audit` findings
+  (johnhenry/agent-query-core#21).
+
 ## 0.3.0 (2026-11-07)
 
 - `InteractionBroker#gate()` now returns `timedOut: true` when the human wait

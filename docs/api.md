@@ -252,6 +252,11 @@ const tapped = instrumentTransport(transport, (e) => {
 client.connect(tapped); // use the tapped transport wherever the original went
 ```
 
+`TrafficEvent` has an optional `synthetic` flag for adapters: set it on a marker
+event that stands in for traffic the tap cannot observe (for example, a probe on a
+separate, un-instrumented transport), so a panel can render a placeholder instead
+of leaving a gap. It is not a real wire message. `instrumentTransport` never sets it.
+
 ## `DevtoolsHub<TEvent>`
 
 Ring-buffer event hub with fan-out — the store a devtools panel reads.
@@ -287,7 +292,8 @@ hub.emit(summarizeTraffic({ dir: "out", message: { method: "tools/call", id: 3, 
 ```
 
 `WireSummary` fields: `type: "wire"`, `dir: "in" | "out"`, `kind: "request" |
-"notification" | "response" | "error"`, optional `method`, `id`, numeric `errorCode`.
+"notification" | "response" | "error"`, optional `method`, `id`, numeric `errorCode`,
+and `synthetic: true` when the summarized `TrafficEvent` was a synthetic marker.
 
 **Versioning rule:** adding an optional field is not breaking. Removing or renaming a
 field, or changing a type, bumps `DEVTOOLS_SCHEMA_VERSION`; `parseDevtoolsSnapshot`

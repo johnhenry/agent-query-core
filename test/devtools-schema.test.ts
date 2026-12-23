@@ -98,3 +98,16 @@ describe("summarizeTraffic (bodyless wire summaries)", () => {
     expect(s).not.toContain("SECRET");
   });
 });
+
+describe("synthetic traffic marker", () => {
+  const marker: TrafficEvent = { dir: "out", message: { method: "ping", id: 1 }, synthetic: true };
+
+  it("is carried into the wire summary so an inspector can render a placeholder", () => {
+    expect(summarizeTraffic(marker)).toEqual({ type: "wire", dir: "out", kind: "request", method: "ping", id: 1, synthetic: true });
+  });
+
+  it("is absent from the summary of real traffic", () => {
+    expect(summarizeTraffic({ dir: "out", message: { method: "ping", id: 1 } })).not.toHaveProperty("synthetic");
+    expect(summarizeTraffic({ ...marker, synthetic: false })).not.toHaveProperty("synthetic");
+  });
+});
