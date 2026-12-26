@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1 (2026-12-26)
 
 - `TrafficEvent` has an optional `synthetic?: boolean` marking a placeholder for
   traffic a transport tap cannot observe. `summarizeTraffic` carries it into
